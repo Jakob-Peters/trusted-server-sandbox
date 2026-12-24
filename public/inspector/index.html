@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trusted Server sandbox</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,700&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<aside class="side">
+  <h1>Trusted Server sandbox</h1>
+  <fieldset class="mode" id="mode">
+    <legend>How should it run?</legend>
+    <div>
+    <label><input type="radio" name="mode" value="slow"><span>Slow</span></label>
+    <label><input type="radio" name="mode" value="step"><span>Step</span></label>
+    <label><input type="radio" name="mode" value="live"><span>Full speed</span></label>
+    </div>
+  </fieldset>
+  <p class="hint" id="modeHint"></p>
+  <div id="scenarios"></div>
+  <details><summary>Change the conditions</summary><form id="knobs"></form></details>
+  <div class="side__head"><h2>Recordings</h2><button class="link" id="clear" type="button">Delete all</button></div>
+  <ol id="runs"></ol>
+</aside>
+
+<main>
+  <header class="top">
+    <div><h2 id="title">Pick a scenario to begin</h2><p id="sub">The test site opens in its own window. Put the two side by side.</p></div>
+    <dl id="stats"></dl>
+  </header>
+  <section class="stage" id="stage" aria-label="Map of the requests">
+    <div class="world" id="world"><svg id="lines" width="1200" height="540" aria-hidden="true"></svg><div id="cards"></div><div id="packets" aria-hidden="true"></div></div>
+  </section>
+  <section class="panel">
+    <div id="panel" aria-live="polite"></div>
+    <div class="player" id="player" hidden><button type="button" id="play">Play</button><input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Slide through the recording"><output id="clock"></output></div>
+  </section>
+  <details class="fall">
+    <summary>Show every request</summary>
+    <label class="check"><input type="checkbox" id="files"> Include stylesheets and scripts</label>
+    <div id="rows"></div>
+  </details>
+</main>
+
+<aside class="drawer" id="drawer" aria-label="Request details" hidden></aside>
+<script type="module" src="app.js"></script>
+</body>
+</html>

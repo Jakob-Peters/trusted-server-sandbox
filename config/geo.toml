@@ -1,0 +1,7 @@
+# The lab's CDN plays CloudFront: it tells Trusted Server which country the reader is in.
+version = 1
+
+[geo]
+provider = "cloudfront"
+alb_peer_cidrs = ["127.0.0.1/32"]
+origin_credential_header_name = "x-origin-lab"

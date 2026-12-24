@@ -1,0 +1,83 @@
+# Full Trusted Server: Edge Cookie + server-side auction + GPT handoff.
+# Used for two sites: full.localhost (Fastly edition) and aws.localhost (native container edition).
+# lib/trusted-server.mjs fills in the values in double braces.
+[[handlers]]
+path = "^/_ts/admin"
+username = "admin"
+password = "handler_password"
+
+[publisher]
+domain = "{{SITE}}.localhost"
+cookie_domain = ".{{SITE}}.localhost"
+origin_url = "http://127.0.0.1:{{ORIGIN}}"
+public_origin = "http://{{SITE}}.localhost:8080"
+proxy_secret = "publisher_proxy_secret"
+
+[ec]
+passphrase = "ec_passphrase"
+send_to_bidders = true
+
+[ec.storage]
+{{STORAGE}}
+
+[auction]
+enabled = true
+rewrite_creatives = true
+sanitize_creatives = false
+timeout_ms = 600
+
+[auction.providers.pbs-main]
+protocol = "openrtb-2.6"
+profile = "prebid-server"
+endpoint = "http://127.0.0.1:9002/openrtb2/auction"
+timeout_ms = 600
+routing = "explicit"
+
+[auction.providers.pbs-main.profile_config]
+debug = false
+test_mode = true
+consent_forwarding = "both"
+
+[auction.bidders.nord]
+provider = "pbs-main"
+[auction.bidders.bifrost]
+provider = "pbs-main"
+[auction.bidders.havn]
+provider = "pbs-main"
+[auction.bidders.sol]
+provider = "pbs-main"
+
+[creative_opportunities]
+enabled = true
+gam_network_id = "1234567"
+price_granularity = "dense"
+auction_timeout_ms = 600
+
+[[creative_opportunities.slot]]
+id = "ad-billboard"
+gam_unit_path = "/1234567/demo/billboard"
+div_id = "ad-billboard"
+page_patterns = ["/", "/news/**"]
+formats = [{ width = 970, height = 250 }]
+[creative_opportunities.slot.providers.prebid.bidders]
+nord = { placement = "bb-1" }
+bifrost = { placement = "bb-1" }
+havn = { placement = "bb-1" }
+sol = { placement = "bb-1" }
+
+[[creative_opportunities.slot]]
+id = "ad-rectangle"
+gam_unit_path = "/1234567/demo/rectangle"
+div_id = "ad-rectangle"
+page_patterns = ["/", "/news/**"]
+formats = [{ width = 300, height = 250 }]
+[creative_opportunities.slot.providers.prebid.bidders]
+nord = { placement = "mr-1" }
+bifrost = { placement = "mr-1" }
+havn = { placement = "mr-1" }
+sol = { placement = "mr-1" }
+
+[integrations.gpt]
+enabled = true
+gam_attribution_enabled = true
+script_url = "http://gam.localhost:9004/gpt.js"
