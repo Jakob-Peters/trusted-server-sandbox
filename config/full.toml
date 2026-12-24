@@ -38,13 +38,13 @@ debug = false
 test_mode = true
 consent_forwarding = "both"
 
-[auction.bidders.nord]
+[auction.bidders.alpha]
 provider = "pbs-main"
-[auction.bidders.bifrost]
+[auction.bidders.beta]
 provider = "pbs-main"
-[auction.bidders.havn]
+[auction.bidders.gamma]
 provider = "pbs-main"
-[auction.bidders.sol]
+[auction.bidders.delta]
 provider = "pbs-main"
 
 [creative_opportunities]
@@ -60,10 +60,10 @@ div_id = "ad-billboard"
 page_patterns = ["/", "/news/**"]
 formats = [{ width = 970, height = 250 }]
 [creative_opportunities.slot.providers.prebid.bidders]
-nord = { placement = "bb-1" }
-bifrost = { placement = "bb-1" }
-havn = { placement = "bb-1" }
-sol = { placement = "bb-1" }
+alpha = { placement = "bb-1" }
+beta = { placement = "bb-1" }
+gamma = { placement = "bb-1" }
+delta = { placement = "bb-1" }
 
 [[creative_opportunities.slot]]
 id = "ad-rectangle"
@@ -72,10 +72,10 @@ div_id = "ad-rectangle"
 page_patterns = ["/", "/news/**"]
 formats = [{ width = 300, height = 250 }]
 [creative_opportunities.slot.providers.prebid.bidders]
-nord = { placement = "mr-1" }
-bifrost = { placement = "mr-1" }
-havn = { placement = "mr-1" }
-sol = { placement = "mr-1" }
+alpha = { placement = "mr-1" }
+beta = { placement = "mr-1" }
+gamma = { placement = "mr-1" }
+delta = { placement = "mr-1" }
 
 [integrations.gpt]
 enabled = true

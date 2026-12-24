@@ -64,7 +64,7 @@ export function steps(run) {
   const toTs = find((h) => h.kind === "document" && h.to === "ts");
   if (toTs) add(toTs.t, "The CDN hands over to Trusted Server", `It adds something the browser can't be trusted to say: where the reader is (${run.settings.country}).`, toTs);
 
-  const d = decisions(run) || (toTs && !had.includes("euconsent-v2") ? { t: toTs.t + 3, jurisdiction: ["DK", "SE"].includes(run.settings.country) ? "GDPR" : "unknown", tcf: "absent", allowed: false } : null);
+  const d = decisions(run) || (toTs && !had.includes("euconsent-v2") ? { t: toTs.t + 3, jurisdiction: ["DE", "FR"].includes(run.settings.country) ? "GDPR" : "unknown", tcf: "absent", allowed: false } : null);
   if (d && toTs) {
     // The simulator writes its log in batches, so the log's own timing can't be used. This happens before any request goes out.
     const next = hops.filter((h) => h.from === "ts" && h.t > toTs.t).map((h) => h.t);

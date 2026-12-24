@@ -4,7 +4,7 @@ import { nameOf, setCookies } from "./explain.js";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const json = (s) => { try { return JSON.parse(s); } catch { return null; } };
-const HUE = { nord: "#1d4ed8", bifrost: "#7c3aed", havn: "#0f766e", sol: "#9d174d" };
+const HUE = { alpha: "#1d4ed8", beta: "#7c3aed", gamma: "#0f766e", delta: "#9d174d" };
 
 // x, y, width, height in a 1200 × 540 world.
 const B = [16, 36, 292, 440];

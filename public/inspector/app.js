@@ -258,14 +258,14 @@ function closeDrawer() { $("drawer").hidden = true; selected = null; }
 
 /* ---------- side panel ---------- */
 function runsList() {
-  $("runs").innerHTML = state.runs.filter((r) => r.count).map((r) => `<li><button type="button" data-run="${esc(r.id)}" aria-current="${r.id === run?.id}"><span>${esc(r.title)}</span><time>${new Date(r.startedAt).toLocaleTimeString("da-DK", { hour: "2-digit", minute: "2-digit" })}</time></button></li>`).join("") || `<li class="hint">None yet.</li>`;
+  $("runs").innerHTML = state.runs.filter((r) => r.count).map((r) => `<li><button type="button" data-run="${esc(r.id)}" aria-current="${r.id === run?.id}"><span>${esc(r.title)}</span><time>${new Date(r.startedAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}</time></button></li>`).join("") || `<li class="hint">None yet.</li>`;
 }
 function knobs() {
   const s = state.settings, keep = $("keep")?.checked;
   const r = (path, name, val, max, step, unit) => `<label class="row">${esc(name)} <output>${val}${unit}</output><input type="range" name="${path}" data-k="${path}" data-u="${unit}" min="0" max="${max}" step="${step}" value="${val}"></label>`;
   $("knobs").innerHTML =
     `<label class="check"><input type="checkbox" id="keep" ${keep ? "checked" : ""}> Use these in the next run</label>` +
-    `<label>Reader's country <select name="country" data-k="country">${[["DK", "Denmark"], ["SE", "Sweden"], ["US", "USA (Tennessee)"], ["BR", "Brazil"]].map(([v, n]) => `<option value="${v}" ${v === s.country ? "selected" : ""}>${n}</option>`).join("")}</select></label>` +
+    `<label>Reader's country <select name="country" data-k="country">${[["DE", "Germany"], ["FR", "France"], ["US", "USA (Tennessee)"], ["BR", "Brazil"]].map(([v, n]) => `<option value="${v}" ${v === s.country ? "selected" : ""}>${n}</option>`).join("")}</select></label>` +
     r("rtt", "Reader's network delay", s.rtt, 400, 10, " ms") + r("originMs", "Publisher's server", s.originMs, 1500, 20, " ms") + r("adx", "AdX price", s.adx, 6, 0.1, " $") +
     Object.entries(s.ssps).map(([id, x]) => r(`ssps.${id}.ms`, `${x.name}, response time`, x.ms, 2000, 10, " ms") + r(`ssps.${id}.cpm`, `${x.name}, bid`, x.cpm, 8, 0.05, " $")).join("") +
     `<label class="check"><input type="checkbox" data-k="pbs" ${s.pbs ? "checked" : ""}> Prebid Server is running</label>`;
