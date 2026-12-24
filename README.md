@@ -4,11 +4,8 @@ See what changes when the ad auction moves from the reader's browser to the CDN.
 
 This runs the real [IAB Tech Lab Trusted Server](https://github.com/IABTechLab/trusted-server) v1.2.0 on your own machine, in front of a small invented news site. A dashboard shows every request as it happens. You can slow the page down, or hold each request and release it yourself.
 
-![One page view through Trusted Server, from the request to the ad](docs/flow.gif)
+https://github.com/user-attachments/assets/4eaa3002-4736-496b-ad6d-7096de7c80ad
 
-The dashboard shows the same flow with real requests:
-
-![The dashboard](docs/dashboard.jpg)
 
 ## Start
 
